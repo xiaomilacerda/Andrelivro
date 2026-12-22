@@ -10,8 +10,8 @@
   --ink: #25332c;
   --muted: #68746d;
   --line: rgba(35, 60, 48, .16);
-  --font-body: var(--font-sans), Arial, sans-serif;
-  --font-display: var(--font-editorial), Georgia, serif;
+  --font-body: "DM Sans", Arial, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
