@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 900">
+<defs>
+<linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3b31"/><stop offset="1" stop-color="#0c201a"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#d3b78a" stop-opacity=".17"/><stop offset="1" stop-color="#d3b78a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="900" fill="url(#cover)"/>
+<circle cx="360" cy="505" r="280" fill="url(#glow)"/>
+<g fill="none" stroke="#d7c6a4" stroke-opacity=".65" stroke-width="1.6" stroke-linecap="round">
+<path d="M317 760c33-89 47-177 50-280"/>
+<circle cx="367" cy="436" r="54"/>
+<circle cx="367" cy="436" r="35"/>
+<circle cx="367" cy="436" r="14"/>
+<path d="M367 366v-25m0 190v-25M297 436h-25m190 0h-25M317 386l-20-20m140 140-20-20m-100 0-20 20m140-140-20 20"/>
+<path d="m367 341-11-12m11 12 11-12m-81 37-15-1m15 1 1-15m-26 85-13-10m13 10-13 10m38 70-2 15m2-15-15-1m85 25-11 13m11-13 11 13m69-38 16 0m-16 0 0 16m25-85 14-9m-14 9 14 9m-37-70 0-15m0 15 15 1"/>
+<path d="m383 370 32-55m-52 49-16-66m-4 79-54-42m40 60-67-14m64 44-66 20m72 10-57 48m83-13-35 66m68-72 19 57m-4-86 63 31m-56-60 70-7m-76-24 50-43"/>
+</g>
+<g fill="#d7c6a4" opacity=".8"><circle cx="415" cy="315" r="3"/><circle cx="347" cy="298" r="3"/><circle cx="289" cy="335" r="3"/><circle cx="262" cy="381" r="3"/><circle cx="260" cy="445" r="3"/><circle cx="275" cy="503" r="3"/><circle cx="323" cy="556" r="3"/><circle cx="409" cy="541" r="3"/><circle cx="468" cy="486" r="3"/><circle cx="482" cy="419" r="3"/><circle cx="456" cy="352" r="3"/></g>
+<text x="50%" y="91" font-family="Georgia,serif" text-anchor="middle" fill="#d8c8ac" font-size="22" letter-spacing="5">ANDRÉ BRUNETTO</text>
+<text x="50%" y="183" font-family="Georgia,serif" text-anchor="middle" fill="#fcf8ee" font-size="66">A JORNADA</text>
+<text x="50%" y="251" font-family="Georgia,serif" text-anchor="middle" fill="#fcf8ee" font-size="63">EM BUSCA</text>
+<text x="50%" y="319" font-family="Georgia,serif" text-anchor="middle" fill="#fcf8ee" font-size="72">DA CURA</text>
+<path d="M205 789h230" stroke="#d7c6a4" opacity=".45"/>
+<text x="50%" y="821" font-family="Arial,sans-serif" text-anchor="middle" fill="#ded5bf" font-size="16" letter-spacing="2">CIÊNCIA • PREVENÇÃO • VIDA</text>
+</svg>
