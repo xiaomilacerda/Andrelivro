@@ -7,7 +7,7 @@ Next.js App Router + React + TypeScript + CSS customizado + Lucide. Hospedagem r
 
 ## Executar
 1. npm install
-2. Copie .env.example para .env.local e configure as variáveis.
+2. Crie .env.local e configure as variáveis.
 3. npm run dev
 4. npm run build para validar antes de publicar.
 
@@ -51,10 +51,18 @@ CTAs com parâmetro de origem:
 
 ## Checklist de publicação
 - [ ] Validar dados profissionais com André.
-- [ ] Confirmar autorização para fotos e trocar arte ilustrativa do livro pela capa oficial.
+- [ ] Confirmar autorização para fotos e adicionar a capa oficial quando recebida.
 - [ ] Definir URL final e apontar domínio.
 - [ ] Inserir link oficial de compra e número do WhatsApp.
 - [ ] Configurar Resend e testar formulário end-to-end.
-- [ ] Integrar GA4, Meta Pixel e Google Ads somente após fornecer IDs e estruturar consentimento para cookies não essenciais.
+- [ ] Configurar e validar os IDs de mensuração após aprovação de privacidade.
 - [ ] Revisar texto de privacidade e políticas conforme tratamento real de dados.
 - [ ] Testar responsividade e acessibilidade em celular e desktop.
+
+## Edição fluida 2.1
+
+A abertura usa a foto colorida fornecida pelo autor. A seção do livro apresenta a folha de rosto (p. 3) e o dente-de-leão (p. 4), sem distribuir o PDF. Os relatos de 2019 a 2021 referem-se à prática clínica encerrada. Confirmar a autorização dos depoentes antes da publicação em produção.
+
+Os parâmetros UTM seguem no e-mail da proposta. Para medição opcional, configure NEXT_PUBLIC_GA4_ID, NEXT_PUBLIC_GOOGLE_ADS_ID e/ou NEXT_PUBLIC_META_PIXEL_ID. Os scripts são carregados após aceite. Eventos do Google: proposal_click, whatsapp_click e generate_lead com o campo product. No Meta, o envio aceito pela API gera Lead. Validar o mapeamento das conversões nas contas antes da campanha.
+
+Teste local com npm ci, npm run typecheck, npm run build e npm start. Verifique o formulário nos dois passos, os campos extras da imersão e a navegação por âncora. Em uma cópia do projeto, mantenha as variáveis privadas da hospedagem fora do repositório.
