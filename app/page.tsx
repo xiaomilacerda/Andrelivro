@@ -97,7 +97,20 @@ export default function Home() {
   const whatsapp = getWhatsAppUrl(
     "Olá! Gostaria de saber mais sobre as palestras e experiências corporativas de André Brunetto.",
   );
-  const bookUrl = process.env.NEXT_PUBLIC_BOOK_URL?.trim();
+  const bookUrl =
+    process.env.NEXT_PUBLIC_BOOK_URL?.trim() || "https://a.co/d/03D13Mr5";
+  const book = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: "A Jornada em Busca da Cura: desvendando os mistérios do câncer e sua prevenção",
+    author: { "@type": "Person", name: schema.name },
+    publisher: { "@type": "Organization", name: "Buqui" },
+    isbn: "9788583387718",
+    inLanguage: "pt-BR",
+    datePublished: "2025",
+    numberOfPages: 142,
+    url: getSiteUrl() + "/#livro",
+  };
   return (
     <>
       <a className="skip" href="#principal">
@@ -107,7 +120,7 @@ export default function Home() {
       <main id="principal">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, book]) }}
         />
         <section id="inicio" className="opening">
           <div className="container intro">
@@ -210,6 +223,7 @@ export default function Home() {
             />
           </div>
           <div className="reveal">
+            <small>Trajetória profissional e científica</small>
             <h2>
               Antes de explicar, <em>ouvir.</em>
             </h2>
@@ -247,28 +261,6 @@ export default function Home() {
                 ))}
               </div>
             </details>
-          </div>
-        </section>
-        <section className="container voices reveal">
-          <h2>
-            Quem já ouviu, <em>lembra assim</em>
-          </h2>
-          <p>
-            Depoimentos registrados na Doctoralia durante meus anos de prática
-            clínica
-          </p>
-          <div className="three">
-            {testimonials.map(([name, year, quote]) => (
-              <figure key={name}>
-                <span aria-hidden="true">“</span>
-                <blockquote>{quote}</blockquote>
-                <figcaption>
-                  {name}
-                  <br />
-                  via Doctoralia, {year}
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </section>
         <section id="palestras" className="space container">
@@ -356,6 +348,40 @@ export default function Home() {
             <Gallery />
           </div>
         </section>
+        <section id="depoimentos" className="container voices reveal">
+          <small>Depoimentos e reconhecimento profissional</small>
+          <h2>
+            O olhar dos <em>pacientes</em>
+          </h2>
+          <p>
+            Depoimentos registrados na Doctoralia durante meus anos de prática
+            clínica.
+          </p>
+          <div className="three">
+            {testimonials.map(([name, year, quote]) => (
+              <figure key={name}>
+                <span aria-hidden="true">“</span>
+                <blockquote>{quote}</blockquote>
+                <figcaption>
+                  {name}
+                  <br />
+                  via Doctoralia, {year}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="preface">
+            <h3>
+              Nos prefácios <em>do livro</em>
+            </h3>
+            <p>
+              A jornalista Rosane de Oliveira escreve sobre a experiência de
+              receber um diagnóstico de câncer. O cirurgião e escritor J.J.
+              Camargo relembra a influência do meu pai na minha escolha pela
+              oncologia.
+            </p>
+          </div>
+        </section>
         <section id="livro" className="container pair space">
           <div className="paper reveal">
             <Image
@@ -381,24 +407,85 @@ export default function Home() {
             <p>
               A história do meu tio Boromeu me fez perguntar quanto do nosso
               destino está escrito nos genes. Neste livro, conto histórias de
-              família e de pesquisa para explicar como o câncer surge e o que
+              pacientes e de pesquisa para explicar como o câncer surge e o que
               sabemos sobre prevenção.
             </p>
-            <Reading />
+
             <div className="actions">
-              {bookUrl && (
-                <a
-                  className="button"
-                  href={bookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Comprar o livro <ArrowUpRight size={18} />
-                </a>
-              )}
+              <a
+                className="button"
+                data-channel="amazon"
+                href={bookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Comprar na Amazon <ArrowUpRight size={18} />
+              </a>
+              <a
+                className="link"
+                href="https://www.instagram.com/jornadaembuscadacura/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram do livro <ArrowUpRight size={17} />
+              </a>
               <a className="link" href="#jornada-em-busca-da-cura">
                 Conheça a palestra <ArrowRight size={17} />
               </a>
+            </div>
+            <Reading />
+          </div>
+        </section>
+        <section id="valores">
+          <div className="container pair space">
+            <div className="values-intro">
+              <small>Além da trajetória profissional</small>
+              <h2>
+                Escolhas que <em>traduzem valores</em>
+              </h2>
+              <p>
+                A maneira como escolhemos viver diz muito sobre aquilo em que
+                acreditamos.
+              </p>
+              <Image
+                src="/art/sementes.webp"
+                width={400}
+                height={214}
+                alt=""
+                unoptimized
+              />
+            </div>
+            <div>
+              <p>
+                Para além da minha trajetória na medicina e na ciência, existem
+                escolhas pessoais que ajudam a definir quem sou.
+              </p>
+              <p>
+                Ao lado da minha esposa, Roberta, escolhi viver no campo e criar
+                nossos três filhos em contato com a natureza. Valorizamos a
+                convivência familiar, a boa alimentação e o incentivo à prática
+                esportiva desde a infância.
+              </p>
+              <p>
+                O esporte sempre ocupou um espaço importante na minha vida. Como
+                atleta de natação master, continuo treinando e competindo, com
+                medalhas conquistadas em campeonatos sul-americanos e mundiais.
+                O surfe é outra paixão, que reúne movimento e liberdade.
+              </p>
+              <p>
+                Dessa mesma filosofia de vida nasceu o Esphera Glamping, um
+                projeto familiar que valoriza o tempo, a simplicidade e as
+                experiências compartilhadas.
+              </p>
+              <p>
+                Acredito que a saúde é construída, em grande parte, nas escolhas
+                que fazemos diariamente: nos nossos hábitos, nas relações que
+                cultivamos e no ambiente em que vivemos.
+              </p>
+              <p className="signature">
+                Mais do que transmitir esses princípios, procuro vivê-los e
+                compartilhá-los com meus filhos.
+              </p>
             </div>
           </div>
         </section>

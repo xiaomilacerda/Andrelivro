@@ -70,6 +70,7 @@ export default function Measurement() {
     function click(e: MouseEvent) {
       const a = e.target instanceof Element ? e.target.closest("a") : null;
       if (a?.dataset.interest) report("proposal_click", a.dataset.interest);
+      if (a?.dataset.channel === "amazon") report("book_click", "amazon");
       if (a?.dataset.channel === "whatsapp")
         report(
           "whatsapp_click",
