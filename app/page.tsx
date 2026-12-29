@@ -437,7 +437,7 @@ export default function Home() {
           </div>
         </section>
         <section id="valores">
-          <div className="container pair space">
+          <div className="container space values-layout">
             <div className="values-intro">
               <small>Além da trajetória profissional</small>
               <h2>
@@ -447,13 +447,6 @@ export default function Home() {
                 A maneira como escolhemos viver diz muito sobre aquilo em que
                 acreditamos.
               </p>
-              <Image
-                src="/art/sementes.webp"
-                width={400}
-                height={214}
-                alt=""
-                unoptimized
-              />
             </div>
             <div>
               <p>
@@ -466,12 +459,50 @@ export default function Home() {
                 convivência familiar, a boa alimentação e o incentivo à prática
                 esportiva desde a infância.
               </p>
-              <p>
-                O esporte sempre ocupou um espaço importante na minha vida. Como
-                atleta de natação master, continuo treinando e competindo, com
-                medalhas conquistadas em campeonatos sul-americanos e mundiais.
-                O surfe é outra paixão, que reúne movimento e liberdade.
-              </p>
+            </div>
+            <div className="swim">
+              <Image
+                className="swim-action"
+                src="/art/andre-borboleta.webp"
+                width={1600}
+                height={1052}
+                sizes="(max-width: 760px) 88vw, (max-width: 1400px) 60vw, 830px"
+                alt="André Brunetto de braços abertos durante o nado borboleta"
+              />
+              <div className="swim-story">
+                <h3>
+                  Dentro <em>da água</em>
+                </h3>
+                <p>
+                  Desde a infância, a natação é uma das minhas grandes paixões.
+                  Fui atleta federado e hoje disputo provas de natação máster no
+                  Brasil e no exterior. O surfe é outra paixão, que reúne
+                  movimento e liberdade.
+                </p>
+                <p>
+                  Em 2019, representando a Associação Leopoldina Juvenil, venci
+                  os 50 metros peito na faixa dos 40 anos no Campeonato Estadual
+                  Máster de Verão.
+                </p>
+                <a
+                  className="link"
+                  href="https://www.juvenil.com.br/portal/imgs/arquivos/campeonato-estadual-master-de-vera771o-2019-resultado-final.pdf#page=14"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Resultado oficial · 34,18 s (PDF) <ArrowUpRight size={16} />
+                </a>
+              </div>
+              <Image
+                className="swim-portrait"
+                src="/art/andre-raia.webp"
+                width={1067}
+                height={1600}
+                sizes="(max-width: 760px) 65vw, (max-width: 1400px) 27vw, 360px"
+                alt="Retrato em preto e branco de André na borda da piscina, com a touca da ALJ"
+              />
+            </div>
+            <div className="values-close">
               <p>
                 Dessa mesma filosofia de vida nasceu o Esphera Glamping, um
                 projeto familiar que valoriza o tempo, a simplicidade e as
@@ -482,10 +513,19 @@ export default function Home() {
                 que fazemos diariamente: nos nossos hábitos, nas relações que
                 cultivamos e no ambiente em que vivemos.
               </p>
+            </div>
+            <div className="values-end">
               <p className="signature">
                 Mais do que transmitir esses princípios, procuro vivê-los e
                 compartilhá-los com meus filhos.
               </p>
+              <Image
+                src="/art/sementes.webp"
+                width={400}
+                height={214}
+                alt=""
+                unoptimized
+              />
             </div>
           </div>
         </section>
