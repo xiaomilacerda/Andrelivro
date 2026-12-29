@@ -42,17 +42,48 @@ export function Gallery() {
     </div>
   );
 }
+
+const passages = [
+  {
+    source: "Capítulo 1 · p. 19",
+    title: "O telefone tocou",
+    lines: [
+      "O telefone tocou no meio da tarde. Era meu pai.",
+      "A voz dele, sempre firme, parecia carregada de um peso que na hora eu reconheci.",
+      "— O Boromeu não está bem. Eu preciso falar contigo.",
+      "O tom era diferente. Denso. Pesado. O tipo de voz que antecede uma notícia ruim.",
+    ],
+  },
+  {
+    source: "Introdução · p. 5",
+    title: "O dente-de-leão",
+    lines: [
+      "A capa do livro, inspirada no dente-de-leão, simboliza a leveza do conhecimento sendo espalhado como sementes ao vento, levando novas possibilidades para quem busca compreender melhor a saúde e a prevenção.",
+      "O fundo verde remete à natureza e à conexão com o universo, reforçando a ideia de que a cura não se limita ao corpo.",
+    ],
+  },
+];
+
 export function Reading() {
-  const [second, set] = useState(false);
+  const [index, setIndex] = useState(0);
+  const passage = passages[index];
   return (
     <div className="reading">
-      <blockquote aria-live="polite">
-        {second
-          ? "“No fim das contas, viver é mover-se. E mover-se bem é uma escolha diária.”"
-          : "“O que realmente determina nosso destino?”"}
-      </blockquote>
-      <button className="link" onClick={() => set(!second)}>
-        {second ? "Voltar ao primeiro trecho" : "Ler outro trecho"}{" "}
+      <div aria-live="polite" aria-atomic="true">
+        <small>{passage.source}</small>
+        <h3>{passage.title}</h3>
+        <blockquote>
+          {passage.lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </blockquote>
+      </div>
+      <button
+        type="button"
+        className="link"
+        onClick={() => setIndex((index + 1) % passages.length)}
+      >
+        {index ? "Voltar ao primeiro trecho" : "Ler outro trecho"}{" "}
         <ArrowRight size={16} />
       </button>
     </div>

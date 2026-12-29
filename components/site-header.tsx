@@ -7,7 +7,9 @@ const links = [
   { href: "#sobre", label: "Sobre" },
   { href: "#palestras", label: "Palestras" },
   { href: "#imersao-esphera", label: "Imersão Esphera" },
+  { href: "#depoimentos", label: "Depoimentos" },
   { href: "#livro", label: "O livro" },
+  { href: "#valores", label: "Vida pessoal" },
 ];
 
 export default function SiteHeader() {
@@ -56,7 +58,7 @@ export default function SiteHeader() {
           ))}
         </nav>
         <a className="nav-cta" href="#contato">
-          Vamos conversar? <ArrowUpRight size={16} />
+          Solicitar proposta <ArrowUpRight size={16} />
         </a>
         <button
           type="button"
@@ -75,7 +77,7 @@ export default function SiteHeader() {
           className="mobile-nav"
           aria-label="Menu para celular"
         >
-          {[...links, { href: "#contato", label: "Vamos conversar?" }].map(
+          {[...links, { href: "#contato", label: "Solicitar proposta" }].map(
             (link) => (
               <a
                 href={link.href}
