@@ -593,9 +593,6 @@ dd + dt {
   padding-left: 20px;
   border-left: 2px solid var(--gold);
 }
-.reading .link {
-  font-size: 14px;
-}
 .contact-form {
   gap: 16px;
 }
@@ -1172,17 +1169,6 @@ footer {
 .paper > img {
   border: 1px solid #d6d2c5;
 }
-.excerpts {
-  display: grid;
-}
-.excerpts > div {
-  grid-area: 1 / 1;
-  animation: dissolve 180ms ease-out;
-}
-.excerpts > [aria-hidden="true"] {
-  visibility: hidden;
-  animation: none;
-}
 .frame .pending {
   opacity: 0;
   animation: none;
@@ -1221,9 +1207,6 @@ footer {
   }
   #livro .button {
     flex-basis: 100%;
-  }
-  .excerpts > div {
-    animation-duration: 120ms;
   }
 }
 @media (max-width: 400px) and (max-height: 640px) {
@@ -1287,5 +1270,174 @@ footer {
   }
   .paper > img:first-child:hover {
     transform: rotateY(13deg) rotateZ(-7deg);
+  }
+}
+.press {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--pine);
+}
+.press-story {
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: clamp(100px, 12vw, 174px) 1fr;
+  align-items: center;
+  gap: clamp(13px, 1.5vw, 22px);
+}
+.press-cover {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--pine);
+}
+.press-cover img {
+  object-fit: cover;
+}
+.press-cover span {
+  position: absolute;
+  left: 7px;
+  bottom: 7px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fffef4ed;
+  padding-left: 2px;
+}
+.press-caption {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.press-caption strong {
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 600;
+}
+.press-caption span:first-child {
+  color: #426451;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.press-story .press-caption span:last-child,
+.press-ig:hover,
+.press-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.press-ig,
+.press-foot a,
+.press-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.press-ig {
+  width: fit-content;
+  margin-top: 6px;
+}
+.press-dialog {
+  padding: 0;
+  border: none;
+  border-radius: 15px;
+  width: min(92vw, 900px);
+  background: var(--paper);
+  color: var(--pine);
+  margin: auto;
+}
+.press-dialog::backdrop {
+  background: #081f1bd9;
+}
+html:has(.press-dialog[open]) {
+  overflow: hidden;
+}
+.press-bar,
+.press-foot {
+  padding: 4px 14px;
+  line-height: 1.4;
+}
+.press-bar {
+  justify-content: space-between;
+}
+.press-bar button,
+.passage-nav button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--pine);
+}
+.press-bar button:hover,
+.passage-nav button:hover {
+  background: var(--line);
+}
+.press-dialog iframe {
+  display: block;
+  border: none;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: max(200px, calc(90dvh - 112px));
+  background: #000;
+}
+.press-foot a {
+  width: fit-content;
+  margin-left: auto;
+}
+.voices .featured-voice {
+  max-width: 900px;
+  margin-top: 32px;
+  border-top: 0;
+  border-left: 2px solid var(--gold);
+  padding: 0 0 0 clamp(16px, 2vw, 32px);
+}
+.featured-voice blockquote {
+  font: 500 clamp(22px, 2vw, 30px)/1.28 var(--serif);
+  color: var(--pine);
+}
+.featured-voice figcaption {
+  padding-top: 14px;
+}
+.passage-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pine);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.passage cite {
+  font:
+    500 14px/1.4 var(--font-dm),
+    sans-serif;
+  color: #416151;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .passage {
+    animation: dissolve 0.2s ease-out;
+  }
+}
+@media (max-width: 520px) {
+  .press-story {
+    grid-template-columns: 32% 1fr;
+  }
+  .press-cover span {
+    width: 26px;
+    height: 26px;
+    bottom: 4px;
+    left: 4px;
+  }
+  .press-ig {
+    font-size: 13px;
   }
 }
