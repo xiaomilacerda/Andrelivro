@@ -42,7 +42,7 @@ export function Press() {
             src={
               fallback
                 ? "/art/14.webp"
-                : "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"
+                : "/images/andre-rio-grande-record.webp"
             }
             style={{ objectPosition: fallback ? "50% 12%" : "center" }}
             onError={() => setFallback(true)}
