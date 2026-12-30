@@ -950,48 +950,71 @@ footer {
 #valores em {
   color: inherit;
 }
-#valores {
-  overflow: clip;
-}
 .values-layout {
-  padding-bottom: 0;
+  padding-bottom: clamp(36px, 4vw, 68px);
 }
+.values-close,
 .values-end {
   align-self: start;
+  min-width: 0;
 }
-.seed-breeze {
-  position: relative;
-  height: clamp(106px, 9vw, 158px);
-  pointer-events: none;
-  user-select: none;
-}
-.seed-breeze svg {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: clamp(52px, 4.8vw, 88px);
-  height: auto;
-  filter: brightness(0) invert(1);
-}
-.values-intro p,
-.signature {
+.values-intro p {
   font: 500 italic clamp(25px, 2.1vw, 32px)/1.23 var(--serif);
 }
 .signature {
-  padding-top: 24px;
-  border-top: 1px solid #ffffff52;
+  padding-top: 23px;
+  border-top: 1px solid #f6efce4d;
+  font: 500 italic clamp(28px, 2.25vw, 36px)/1.18 var(--serif);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.seed-breeze {
+  display: block;
+  width: min(100%, 550px);
+  margin: 10px 0 0 auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.seed-breeze:disabled {
+  cursor: default;
+}
+.seed-breeze:focus-visible {
+  outline-color: #e4bb80;
+}
+.seed-breeze svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  overflow: hidden;
+}
+@media (min-width: 761px) and (max-width: 1024px) and (orientation: portrait) {
+  .vista {
+    height: 54svh;
+    min-height: 420px;
+    max-height: 650px;
+  }
+  .paper > img:first-child {
+    width: 76%;
+  }
+  .paper .dandelion {
+    right: -4%;
+  }
 }
 @media (max-width: 760px) {
   .preface {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .seed-breeze {
-    height: 104px;
+  .signature {
+    font-size: clamp(26px, 7.3vw, 32px);
+    padding-top: 20px;
   }
-  .seed-breeze svg:nth-child(even) {
-    display: none;
+  .seed-breeze {
+    margin-top: 12px;
+  }
+  .values-layout {
+    padding-bottom: 26px;
   }
 }
 

@@ -480,14 +480,14 @@ export default function Home() {
                 cultivamos e no ambiente em que vivemos.
               </p>
             </div>
-            <div className="values-end">
+            <div className="values-end" id="assinatura">
               <p className="signature">
                 Mais do que transmitir esses princípios, procuro vivê-los e
                 compartilhá-los com meus filhos.
               </p>
+              <SeedBreeze />
             </div>
           </div>
-          <SeedBreeze />
         </section>
         <section id="contato" className="space">
           <div className="container pair">

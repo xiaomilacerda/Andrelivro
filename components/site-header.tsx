@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
@@ -14,12 +14,34 @@ const links = [
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1211px)");
+    const close = () => setOpen(false);
+    function outside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      )
+        close();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      desktop.removeEventListener("change", close);
+    };
+  }, [open]);
 
   return (
     <header
+      ref={header}
       className="site-header"
       onKeyDown={(e) => {
-        if (e.key === "Escape") {
+        if (open && e.key === "Escape") {
           setOpen(false);
           e.currentTarget.querySelector("button")?.focus();
         }

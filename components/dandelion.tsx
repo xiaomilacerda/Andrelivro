@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 // Contornos das quatro sementes já soltas na fotografia de 500 × 680.
 const seeds = [
@@ -168,136 +168,236 @@ export function Dandelion() {
   );
 }
 
-// Posição inicial, tamanho, inclinação e recorte na imagem original.
-const drift = [
-  [0, 0.82, -22, 0],
-  [0.045, 0.61, -4, 3],
-  [0.155, 0.78, -38, 1],
-  [0.27, 0.98, -16, 0],
-  [0.32, 0.71, -33, 3],
-  [0.455, 0.75, 5, 0],
-  [0.52, 0.89, -12, 1],
-  [0.575, 0.61, -28, 0],
-  [0.61, 0.92, -18, 3],
+// Posição na corrente, escala, opacidade, recorte e inclinação.
+const streams = [
+  {
+    period: 24,
+    items: [
+      [0.016, 0.39, 0.45, 0, -21],
+      [0.32, 0.46, 0.46, 3, 151],
+      [0.51, 0.31, 0.36, 0, -10],
+      [0.76, 0.43, 0.51, 1, 128],
+      [0.9, 0.31, 0.3, 3, 142],
+    ],
+  },
+  {
+    period: 20,
+    items: [
+      [0.09, 0.53, 0.6, 0, -31],
+      [0.411, 0.57, 0.6, 1, 135],
+      [0.72, 0.49, 0.58, 3, 167],
+      [0.86, 0.43, 0.5, 0, -51],
+    ],
+  },
+  {
+    period: 17.8,
+    items: [
+      [0.266, 0.74, 0.71, 0, -26],
+      [0.608, 0.67, 0.68, 3, 148],
+      [0.947, 0.61, 0.67, 0, -13],
+    ],
+  },
 ] as const;
+const flights = streams.flatMap(({ items, period }, depth) =>
+  items.map(([phase, scale, alpha, cut, angle]) => ({
+    phase,
+    scale,
+    alpha,
+    cut,
+    angle,
+    period,
+    depth,
+  })),
+);
+const smooth = (x: number) => x * x * (3 - 2 * x);
+function pose(t: number, depth: number, k: number) {
+  const x = 22 + 507 * t + 5 * Math.sin(2 * Math.PI * t + depth);
+  const y =
+    99 -
+    51 * smooth(t) +
+    [16, -16, 1][depth] +
+    11 * Math.sin(6.28 * t + depth * 1.6) +
+    6 * Math.cos(11 * t + k * 2) +
+    4 * Math.sin(21 * t + depth);
+  const angle =
+    13 * Math.sin(t * 10 + depth * 2 + k) + 7 * Math.sin(19 * t + 1);
+  const opacity =
+    smooth(Math.min(1, t / 0.18, (1 - t) / 0.18)) *
+    (0.94 - 0.06 * Math.cos(12 * t + 2 * k));
+  const top = Math.max(
+    [29, 39, 43][depth],
+    Math.min([125, 115, 118][depth], y),
+  );
+  return {
+    transform: `translate(${x.toFixed(2)}px,${top.toFixed(2)}px) rotate(${angle.toFixed(2)}deg)`,
+    opacity: +opacity.toFixed(2),
+  };
+}
 
 export function SeedBreeze() {
-  const band = useRef<HTMLDivElement>(null);
   const id = useId().replace(/:/g, "");
+  const band = useRef<HTMLButtonElement>(null);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     const node = band.current;
     if (!node) return;
-    const layers = Array.from(node.querySelectorAll("svg"));
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let visible = false;
-    function paint() {
-      frame = 0;
-      if (!node) return;
-      const { top, width, height } = node.getBoundingClientRect();
-      const progress = reduced.matches
-        ? 0.59
-        : Math.min(
-            1,
-            Math.max(
-              0,
-              (innerHeight - top + height) / (innerHeight + height * 1.5),
-            ),
-          );
-      const size = layers[0].clientWidth;
-      const margin =
-        node.previousElementSibling?.getBoundingClientRect().left ?? 0;
-      layers.forEach((layer, i) => {
-        const [start, scale, tilt] = drift[i];
-        const phase = i * 2.37 + progress * (7 + i * 0.4);
-        const lead = i === layers.length - 1 && margin > size * 1.5;
-        const t = lead
-          ? 0.76 + 0.24 * (1 - Math.pow(1 - progress, 2.5))
-          : start + progress * (0.36 + 0.018 * Math.sin(i));
-        const x = size / 2 + t * (width - size) + 6 * Math.sin(phase);
-        // A subida mais acentuada só acontece fora da coluna de texto.
-        const edge = Math.max(0, x - (width - margin + size / 2));
-        const lift = Math.min(1, edge / Math.max(1, margin - size));
-        const y =
-          height *
-            (0.68 -
-              0.36 * t +
-              0.16 * Math.sin(phase) +
-              0.064 * Math.cos(4 * i)) -
-          lift * lift * height * 1.45;
-        const rotation = tilt + 17 * Math.sin(phase * 0.81);
-        layer.style.transform =
-          "translate3d(" +
-          (x - size / 2) +
-          "px," +
-          (y - size / 2) +
-          "px,0) rotate(" +
-          rotation +
-          "deg) scale(" +
-          scale +
-          ")";
-        layer.style.opacity = String(0.36 + 0.55 * scale);
-      });
-    }
-    function schedule() {
-      if (!frame) frame = requestAnimationFrame(paint);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let animations: Animation[] = [];
+    let stopped = false;
+    let visible = false,
+      frame = 0,
+      boost = 0,
+      lastY = window.scrollY,
+      previousTime = 0;
+    function settle(now: number) {
+      boost *= Math.pow(0.939, Math.min(64, now - previousTime) / 16.67);
+      previousTime = now;
+      if (boost < 0.018) boost = 0;
+      for (const a of animations) a.updatePlaybackRate?.(1 + boost);
+      frame = boost ? requestAnimationFrame(settle) : 0;
     }
     function scroll() {
-      if (visible && !reduced.matches) schedule();
+      const delta = Math.abs(window.scrollY - lastY);
+      lastY = window.scrollY;
+      boost = Math.min(1.4, boost + delta * 0.006);
+      if (!frame) {
+        previousTime = performance.now();
+        frame = requestAnimationFrame(settle);
+      }
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) schedule();
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(node);
-    window.addEventListener("scroll", scroll, { passive: true });
-    window.addEventListener("resize", schedule);
-    reduced.addEventListener("change", schedule);
-    paint();
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
+    function stop() {
       window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", schedule);
-      reduced.removeEventListener("change", schedule);
+      cancelAnimationFrame(frame);
+      boost = frame = 0;
+      for (const a of animations) {
+        a.pause();
+        a.updatePlaybackRate?.(1);
+      }
+    }
+    function sync() {
+      if (!node) return;
+      node.disabled =
+        reduce.matches ||
+        typeof node.animate !== "function" ||
+        typeof IntersectionObserver === "undefined";
+      if (node.disabled || !visible || document.hidden || stopped) {
+        stop();
+        if (node.disabled) {
+          animations.forEach((a) => a.cancel());
+          animations = [];
+        }
+        return;
+      }
+      if (!animations.length) {
+        animations = Array.from(
+          node.querySelectorAll<SVGGElement>("[data-flight]"),
+          (el, i) => {
+            const { depth, period, phase } = flights[i];
+            return el.animate(
+              Array.from({ length: 41 }, (_, j) => pose(j / 40, depth, i)),
+              {
+                duration: period * 1000,
+                delay: -phase * period * 1000,
+                iterations: Infinity,
+              },
+            );
+          },
+        );
+      }
+      animations.forEach((a) => a.play());
+      lastY = window.scrollY;
+      window.addEventListener("scroll", scroll, { passive: true });
+    }
+    function toggle() {
+      stopped = !stopped;
+      setPaused(stopped);
+      sync();
+    }
+    node.addEventListener("click", toggle);
+    const observer =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            sync();
+          });
+    observer?.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    reduce.addEventListener("change", sync);
+    sync();
+    return () => {
+      stop();
+      node.removeEventListener("click", toggle);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      reduce.removeEventListener("change", sync);
+      animations.forEach((a) => a.cancel());
     };
   }, []);
   return (
-    <div className="seed-breeze" aria-hidden="true" ref={band}>
-      {drift.map(([, , , index], i) => {
-        const { path, x, y } = seeds[index];
-        const clip = id + "-loose-" + i;
-        return (
-          <svg
-            key={i}
-            viewBox={[x - 86, y - 68, 136, 136].join(" ")}
-            focusable="false"
-            style={{ left: 0, opacity: 0 }}
-          >
-            <defs>
-              <filter id={clip + "-ink"} x="0" y="0" width="100%" height="100%">
-                <feComponentTransfer>
-                  <feFuncA type="linear" slope="8" />
-                </feComponentTransfer>
-              </filter>
-              <clipPath id={clip}>
-                <path d={path} />
-              </clipPath>
-            </defs>
-            <g filter={"url(#" + clip + "-ink)"}>
-              <image
-                clipPath={"url(#" + clip + ")"}
-                href="/art/flor.webp"
-                width="500"
-                height="680"
+    <button
+      type="button"
+      ref={band}
+      className="seed-breeze"
+      aria-label={
+        paused
+          ? "Retomar o movimento das sementes"
+          : "Pausar o movimento das sementes"
+      }
+      title={paused ? "Retomar a brisa" : "Pausar a brisa"}
+    >
+      <svg
+        viewBox="0 0 550 160"
+        width="550"
+        height="160"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <image
+            id={id + "-print"}
+            width="500"
+            height="680"
+            href="/art/flor.webp"
+          />
+          <filter id={id + "-ink"} colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 .99 0 0 0 0 .969 0 0 0 0 .88 0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncA
+                type="table"
+                tableValues="0 .34 .47 .54 .585 .606 .62 .63 .64 .65 .66 .67 .68 .69 .7 .71 .72"
               />
+            </feComponentTransfer>
+          </filter>
+          {[0, 1, 3].map((i) => (
+            <clipPath key={i} id={id + "-cut" + i}>
+              <path d={seeds[i].path} />
+            </clipPath>
+          ))}
+        </defs>
+        {flights.map(({ phase, depth, scale, alpha, cut, angle }, i) => (
+          <g key={i} opacity={alpha}>
+            <g data-flight={i} style={pose(phase, depth, i)}>
+              <g
+                transform={`rotate(${angle}) scale(${scale})`}
+                filter={"url(#" + id + "-ink)"}
+              >
+                <g
+                  transform={`translate(${-[107, 84, 0, 210][cut]} ${-seeds[cut].y})`}
+                >
+                  <use
+                    href={"#" + id + "-print"}
+                    clipPath={"url(#" + id + "-cut" + cut + ")"}
+                  />
+                </g>
+              </g>
             </g>
-          </svg>
-        );
-      })}
-    </div>
+          </g>
+        ))}
+      </svg>
+    </button>
   );
 }
