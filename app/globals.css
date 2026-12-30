@@ -1047,8 +1047,10 @@ footer {
   }
 }
 
-/* A brisa nasce na corola. Cada semente percorre um arco independente. */
+/* Uma única fotografia, com quatro sementes recortadas no próprio SVG. */
 .dandelion {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   position: absolute;
   width: 45%;
   left: -16%;
@@ -1058,11 +1060,13 @@ footer {
   border-radius: 50%;
   overflow: visible;
 }
-.dandelion img {
+.dandelion svg {
+  display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
   transform: rotate(-14deg);
-  opacity: 0.83;
+  opacity: 0.9;
   pointer-events: none;
 }
 .paper .dandelion {
@@ -1071,103 +1075,15 @@ footer {
   right: -2%;
   bottom: -5%;
 }
-.paper .dandelion img {
+.paper .dandelion svg {
   transform: rotate(19deg);
 }
-.seed {
-  position: absolute;
-  width: 15%;
-  left: 36%;
-  top: 24%;
-  opacity: 0;
-  pointer-events: none;
-  stroke-width: 0.9;
-  --drift: -240%;
-  --rise: -340%;
-  --angle: -32deg;
-  --wait: 0ms;
-}
-.paper .seed {
-  left: 53%;
-  --drift: 190%;
-}
-.seed-1 {
-  width: 12%;
-  --drift: -70%;
-  --rise: -510%;
-  --angle: 18deg;
-  --wait: 260ms;
-}
-.seed-2 {
-  width: 17%;
-  --drift: 85%;
-  --rise: -340%;
-  --angle: 36deg;
-  --wait: 520ms;
-}
-.seed-3 {
-  width: 10%;
-  --drift: -390%;
-  --rise: -290%;
-  --angle: -55deg;
-  --wait: 800ms;
-}
-.seed-4 {
-  width: 13%;
-  --drift: 175%;
-  --rise: -445%;
-  --angle: 62deg;
-  --wait: 980ms;
-}
-.paper .seed-1 {
-  --drift: 110%;
-}
-.paper .seed-2 {
-  --drift: -75%;
-}
-.paper .seed-3 {
-  --drift: 260%;
-}
-.paper .seed-4 {
-  --drift: -190%;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .breeze .seed {
-    animation: scatter 3900ms var(--wait) cubic-bezier(0.24, 0.48, 0.48, 1) both;
-  }
   .thought {
     animation: enter 360ms ease-out;
   }
-  .dandelion:hover img {
+  .dandelion:hover svg {
     opacity: 1;
-  }
-}
-@keyframes scatter {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(12deg);
-  }
-  17% {
-    opacity: 0.94;
-  }
-  38% {
-    transform: translate(
-        calc(var(--drift) * 0.36 - 35%),
-        calc(var(--rise) * 0.48)
-      )
-      rotate(calc(var(--angle) - 22deg));
-  }
-  68% {
-    opacity: 0.78;
-    transform: translate(
-        calc(var(--drift) * 0.74 + 25%),
-        calc(var(--rise) * 0.73)
-      )
-      rotate(calc(var(--angle) + 19deg));
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--drift), var(--rise)) rotate(var(--angle));
   }
 }
 @keyframes dissolve {
@@ -1237,13 +1153,6 @@ footer {
 @media (max-width: 760px) {
   .portrait .dandelion {
     left: -18%;
-  }
-  .dandelion .seed {
-    animation-duration: 3.1s;
-  }
-  .seed-3,
-  .seed-4 {
-    display: none;
   }
   .thought {
     animation-duration: 240ms;
