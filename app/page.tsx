@@ -1,3 +1,4 @@
+import { Press } from "@/components/press";
 import { Dandelion, SeedBreeze } from "@/components/dandelion";
 import Measurement from "@/components/measurement";
 import Image from "next/image";
@@ -42,17 +43,14 @@ const talks = [
 
 const testimonials = [
   [
-    "Joana K",
     "2020",
     "Excelente profissional, muito empático e com especial cuidado de explicar de uma maneira que o paciente entenda todos os protocolos que indica, passando assim confiança no seu conhecimento.",
   ],
   [
-    "Vicente",
     "2021",
     "O dr se mostrou um excelente médico entendendo todos os aspectos da vida e não somente doença. Indicaria fácil ele.",
   ],
   [
-    "Alexandre Remião Franciosi",
     "2019",
     "Consulta superou as expectativas. Acompanhamento da saúde e não só tratamento da doença. Um novo paradigma está sendo proposto e é muito bem vindo.",
   ],
@@ -66,14 +64,6 @@ const sources = [
     "https://www.unisinos.br/pos/component/content/article/andre-brunetto?catid=11&Itemid=101",
   ],
   ["Pesquisa no ICI", "https://ici.ong/pesquisa/"],
-  [
-    "Estudo sobre sarcoma de Ewing",
-    "https://pubmed.ncbi.nlm.nih.gov/40223183/",
-  ],
-  [
-    "Aula com a Unisinos",
-    "https://www.acistsl.com.br/noticia/unisinos-e-instituto-do-cancer-infantil-promovem-aula-experiencia-sobre-oncologia-pediatrica",
-  ],
 ];
 const schema = {
   "@context": "https://schema.org",
@@ -231,6 +221,7 @@ export default function Home() {
                 ))}
               </div>
             </details>
+            <Press />
           </div>
         </section>
         <section id="palestras" className="space container">
@@ -322,22 +313,28 @@ export default function Home() {
         <section id="depoimentos" className="container voices">
           <small>Depoimentos e reconhecimento profissional</small>
           <h2>
-            O olhar dos <em>pacientes</em>
+            O olhar de <em>pacientes e familiares</em>
           </h2>
-          <p>
-            Relatos de consultas na Doctoralia durante meus anos de prática
-            clínica.
-          </p>
+          <figure className="featured-voice">
+            <blockquote>
+              “Dr. André Brunetto é um médico ímpar. Tanto por sua excelência
+              técnica quanto, e mais importante, pela forma de enxergar seus
+              pacientes. Faz parte do seleto grupo dos médicos que conseguiram
+              fazer a perfeita junção do conhecimento com as habilidades e
+              atitudes. Prefiro destacar sua capacidade de leitura das
+              necessidades emocionais do meu pai e a sua comunicação simples,
+              precisa e carinhosa.”
+            </blockquote>
+            <figcaption>
+              Familiar de paciente em acompanhamento de câncer
+            </figcaption>
+          </figure>
           <div className="three">
-            {testimonials.map(([name, year, quote]) => (
-              <figure key={name}>
+            {testimonials.map(([year, quote]) => (
+              <figure key={year}>
                 <span aria-hidden="true">“</span>
                 <blockquote>{quote}</blockquote>
-                <figcaption>
-                  {name}
-                  <br />
-                  via Doctoralia, {year}
-                </figcaption>
+                <figcaption>Paciente · Doctoralia, {year}</figcaption>
               </figure>
             ))}
           </div>

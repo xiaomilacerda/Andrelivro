@@ -54,6 +54,34 @@ export function Gallery() {
 
 const passages = [
   {
+    source: "Página 33",
+    title: "Começar a mudar",
+    lines: [
+      "“Não quero que você precise de um diagnóstico para começar a mudar. Não quero que espere por um susto para entender o que realmente importa.”",
+    ],
+  },
+  {
+    source: "Página 32",
+    title: "Em um instante",
+    lines: [
+      "“Durante esse período, entendi na prática algo que sempre soube na teoria: a vida pode mudar em um instante. E quando isso acontece, tudo aquilo que parecia importante perde o sentido, dando espaço para o que realmente importa.”",
+    ],
+  },
+  {
+    source: "Página 139",
+    title: "Compartilhar o conhecimento",
+    lines: [
+      "“A verdadeira transformação nasce do conhecimento, e o conhecimento precisa ser acessível, vivido e compartilhado.”",
+    ],
+  },
+  {
+    source: "Página 88",
+    title: "O tempo que vivemos",
+    lines: [
+      "“Porque, no final, o que realmente importa não é exatamente quanto tempo vivemos, mas como escolhemos viver esse tempo.”",
+    ],
+  },
+  {
     source: "Capítulo 1 · p. 19",
     title: "O telefone tocou",
     lines: [
@@ -78,27 +106,39 @@ export function Reading() {
 
   return (
     <div className="reading" id="trecho" tabIndex={-1}>
-      <div className="excerpts" aria-live="polite" aria-atomic="true">
-        {passages.map((passage, n) => (
-          <div key={passage.source} aria-hidden={n !== index}>
-            <small>{passage.source}</small>
-            <h3>{passage.title}</h3>
-            <blockquote>
-              {passage.lines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </blockquote>
-          </div>
-        ))}
+      <div className="passage-nav">
+        <button
+          type="button"
+          aria-label="Trecho anterior"
+          onClick={() =>
+            setIndex((index + passages.length - 1) % passages.length)
+          }
+        >
+          <ArrowLeft size={18} />
+        </button>
+        <span>
+          {index + 1} de {passages.length}
+        </span>
+        <button
+          type="button"
+          aria-label="Próximo trecho"
+          onClick={() => setIndex((index + 1) % passages.length)}
+        >
+          <ArrowRight size={18} />
+        </button>
       </div>
-      <button
-        type="button"
-        className="link"
-        onClick={() => setIndex((index + 1) % passages.length)}
-      >
-        {index ? "Voltar ao primeiro trecho" : "Ler outro trecho"}{" "}
-        <ArrowRight size={16} />
-      </button>
+      <div aria-live="polite" aria-atomic="true">
+        <div key={index} className="passage">
+          <small>{passages[index].source}</small>
+          <h3>{passages[index].title}</h3>
+          <blockquote>
+            {passages[index].lines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </blockquote>
+          <cite>André Brunetto · A Jornada em Busca da Cura</cite>
+        </div>
+      </div>
     </div>
   );
 }
