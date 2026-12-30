@@ -1,9 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { getSiteUrl } from "@/lib/site";
-import "@fontsource-variable/dm-sans";
-import "@fontsource/cormorant-garamond/latin-500.css";
-import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const bodyFont = localFont({
+  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  variable: "--font-dm",
+});
+const displayFont = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2",
+      weight: "500",
+      style: "italic",
+    },
+  ],
+  adjustFontFallback: "Times New Roman",
+  variable: "--font-cormorant",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -25,6 +45,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    url: getSiteUrl(),
     locale: "pt_BR",
     title: "André Brunetto — Ciência, Saúde e Desenvolvimento Humano",
     description:
@@ -32,9 +53,9 @@ export const metadata: Metadata = {
     siteName: "André Brunetto",
     images: [
       {
-        url: "/art/andre.webp",
-        width: 1158,
-        height: 1600,
+        url: "/social.jpg",
+        width: 1200,
+        height: 630,
         alt: "Retrato de André Brunetto",
       },
     ],
@@ -44,7 +65,7 @@ export const metadata: Metadata = {
     title: "André Brunetto | Ciência, Saúde e Desenvolvimento Humano",
     description:
       "Palestras e experiências corporativas guiadas por ciência e visão humana.",
-    images: ["/art/andre.webp"],
+    images: ["/social.jpg"],
   },
   icons: { icon: "/favicon.svg" },
 };
@@ -59,7 +80,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
+    <html
+      lang="pt-BR"
+      className={bodyFont.variable + " " + displayFont.variable}
+    >
       <body>{children}</body>
     </html>
   );

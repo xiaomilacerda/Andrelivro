@@ -11,16 +11,25 @@ const photos = [
 ];
 export function Gallery() {
   const [i, set] = useState(0);
+  const [shown, show] = useState(0);
   return (
     <div className="gallery reveal" role="region" aria-label="Fotos do Esphera">
       <div className="frame">
-        <Image
-          key={i}
-          fill
-          src={"/art/" + photos[i][0] + ".webp"}
-          sizes="(max-width:760px) 90vw, 44vw"
-          alt={photos[i][1] + " no Esphera"}
-        />
+        {(shown === i ? [shown] : [shown, i]).map((n) => (
+          <Image
+            key={n}
+            className={shown === n ? "current" : "pending"}
+            aria-hidden={shown !== n}
+            onLoad={() => {
+              if (n === i) show(n);
+            }}
+            onError={() => set(shown)}
+            fill
+            src={"/art/" + photos[n][0] + ".webp"}
+            sizes="(max-width:760px) 88vw, (max-width:1400px) 43vw, 601px"
+            alt={photos[n][1] + " no Esphera"}
+          />
+        ))}
       </div>
       <div className="controls">
         <button
@@ -30,7 +39,7 @@ export function Gallery() {
           <ArrowLeft />
         </button>
         <span aria-live="polite">
-          {photos[i][1]} · {i + 1}/{photos.length}
+          {photos[shown][1]} · {shown + 1}/{photos.length}
         </span>
         <button
           aria-label="Próxima foto"
@@ -66,17 +75,21 @@ const passages = [
 
 export function Reading() {
   const [index, setIndex] = useState(0);
-  const passage = passages[index];
+
   return (
-    <div className="reading">
-      <div aria-live="polite" aria-atomic="true">
-        <small>{passage.source}</small>
-        <h3>{passage.title}</h3>
-        <blockquote>
-          {passage.lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </blockquote>
+    <div className="reading" id="trecho" tabIndex={-1}>
+      <div className="excerpts" aria-live="polite" aria-atomic="true">
+        {passages.map((passage, n) => (
+          <div key={passage.source} aria-hidden={n !== index}>
+            <small>{passage.source}</small>
+            <h3>{passage.title}</h3>
+            <blockquote>
+              {passage.lines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </blockquote>
+          </div>
+        ))}
       </div>
       <button
         type="button"

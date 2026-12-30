@@ -1,7 +1,9 @@
 export function getSiteUrl(): string {
   const custom = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (custom) return custom.replace(/\/$/, "");
-  if (process.env.VERCEL_URL) return "https://" + process.env.VERCEL_URL;
+  // A URL de uma implantação muda a cada build.
+  if (process.env.NODE_ENV === "production")
+    return "https://andre-brunetto-previa.vercel.app";
   return "http://localhost:3000";
 }
 
