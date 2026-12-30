@@ -224,7 +224,7 @@ footer a {
 }
 .link svg,
 .button svg {
-  transition: transform 0.3s;
+  transition: transform 160ms;
 }
 .link:hover svg,
 .button:hover svg {
@@ -248,7 +248,6 @@ footer a {
 }
 .welcome {
   z-index: 1;
-  animation: enter 0.9s ease-out;
 }
 .byline,
 small {
@@ -302,7 +301,6 @@ em {
   width: 94%;
   margin: auto;
   max-width: 510px;
-  animation: enter 1.15s ease-out;
 }
 .portrait:before,
 .portrait:after,
@@ -326,41 +324,6 @@ em {
 }
 .portrait img:first-child {
   object-position: 50% 7%;
-}
-.flower {
-  position: absolute;
-  width: 45%;
-  height: auto;
-  left: -16%;
-  bottom: -9%;
-  mix-blend-mode: multiply;
-  opacity: 0.79;
-  transform: rotate(-14deg);
-}
-.seed {
-  position: absolute;
-  width: 8%;
-  color: #597961;
-  stroke-width: 0.7;
-  animation: float 4.8s ease-in-out both;
-}
-.s0 {
-  left: -9%;
-  top: 51%;
-  rotate: -40deg;
-}
-.s1 {
-  left: -2%;
-  top: 27%;
-  width: 6%;
-  rotate: 10deg;
-  animation-delay: 0.2s;
-}
-.s2 {
-  left: 10%;
-  top: 5%;
-  rotate: 40deg;
-  width: 5%;
 }
 .facts {
   display: grid;
@@ -546,7 +509,12 @@ h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent, #102b21a3 53%, #132a2138);
+  background: linear-gradient(
+    #102b2122,
+    #102b21b8 40%,
+    #102b21b8 62%,
+    #132a2138
+  );
 }
 .vista p {
   color: white;
@@ -576,7 +544,7 @@ dd + dt {
   aspect-ratio: 1.08;
 }
 .frame img {
-  animation: enter 0.45s ease-out;
+  animation: dissolve 240ms ease-out;
 }
 .controls {
   font-size: 15px;
@@ -606,7 +574,7 @@ dd + dt {
   place-items: center;
   perspective: 1100px;
 }
-.paper img:first-child {
+.paper > img:first-child {
   width: min(63%, 305px);
   height: auto;
   transform: rotateY(13deg) rotateZ(-7deg);
@@ -615,19 +583,10 @@ dd + dt {
     -8px 7px #faf8f0,
     -10px 9px var(--pine),
     -22px 28px 42px #3a3b2740;
-  transition: transform 0.8s;
+  transition: transform 420ms;
 }
-.paper:hover img:first-child {
+.paper > img:first-child:hover {
   transform: rotateY(0) rotateZ(0);
-}
-.paper img + img {
-  position: absolute;
-  width: 47%;
-  height: auto;
-  right: -2%;
-  bottom: -5%;
-  mix-blend-mode: multiply;
-  transform: rotate(19deg);
 }
 .reading {
   margin-top: 24px;
@@ -706,41 +665,33 @@ footer {
 }
 @keyframes enter {
   from {
-    opacity: 0;
-    translate: 0 14px;
+    opacity: 0.35;
+    translate: 0 8px;
   }
   to {
     opacity: 1;
     translate: 0;
   }
 }
-@keyframes float {
-  from {
-    opacity: 0.1;
-    transform: translate(-14px, 36px) rotate(-22deg);
-  }
-  to {
-    opacity: 0.8;
-    transform: translate(0);
-  }
-}
 @keyframes pan {
   from {
-    transform: scale(1.12) translateY(-4%);
+    transform: scale(1.05) translateY(-2%);
   }
   to {
-    transform: scale(1.12) translateY(4%);
+    transform: scale(1.05) translateY(2%);
   }
 }
 @supports (animation-timeline: view()) {
   .reveal {
     animation: enter linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 25%;
+    animation-range: entry 0% entry 18%;
   }
-  .vista img {
-    animation: pan linear both;
-    animation-timeline: view();
+  @media (min-width: 761px) {
+    .vista img {
+      animation: pan linear both;
+      animation-timeline: view();
+    }
   }
 }
 @media (max-width: 1210px) {
@@ -824,9 +775,6 @@ footer {
     width: min(67vw, 310px);
     aspect-ratio: 1.07;
   }
-  .flower {
-    left: -18%;
-  }
   .byline {
     justify-content: center;
     font-size: 17px;
@@ -899,7 +847,9 @@ footer {
     padding-top: 16px;
   }
   .vista {
-    height: 77svh;
+    height: 52svh;
+    min-height: 350px;
+    max-height: 540px;
   }
   .vista p {
     font-size: clamp(37px, 9vw, 57px);
@@ -1091,5 +1041,296 @@ footer {
   .swim .swim-portrait {
     width: min(74%, 300px);
     margin-inline: auto;
+  }
+}
+
+/* A brisa nasce na corola. Cada semente percorre um arco independente. */
+.dandelion {
+  position: absolute;
+  width: 45%;
+  left: -16%;
+  bottom: -9%;
+  color: #375d49;
+  mix-blend-mode: multiply;
+  border-radius: 50%;
+  overflow: visible;
+}
+.dandelion img {
+  width: 100%;
+  height: auto;
+  transform: rotate(-14deg);
+  opacity: 0.83;
+  pointer-events: none;
+}
+.paper .dandelion {
+  width: 47%;
+  left: auto;
+  right: -2%;
+  bottom: -5%;
+}
+.paper .dandelion img {
+  transform: rotate(19deg);
+}
+.seed {
+  position: absolute;
+  width: 15%;
+  left: 36%;
+  top: 24%;
+  opacity: 0;
+  pointer-events: none;
+  stroke-width: 0.9;
+  --drift: -240%;
+  --rise: -340%;
+  --angle: -32deg;
+  --wait: 0ms;
+}
+.paper .seed {
+  left: 53%;
+  --drift: 190%;
+}
+.seed-1 {
+  width: 12%;
+  --drift: -70%;
+  --rise: -510%;
+  --angle: 18deg;
+  --wait: 260ms;
+}
+.seed-2 {
+  width: 17%;
+  --drift: 85%;
+  --rise: -340%;
+  --angle: 36deg;
+  --wait: 520ms;
+}
+.seed-3 {
+  width: 10%;
+  --drift: -390%;
+  --rise: -290%;
+  --angle: -55deg;
+  --wait: 800ms;
+}
+.seed-4 {
+  width: 13%;
+  --drift: 175%;
+  --rise: -445%;
+  --angle: 62deg;
+  --wait: 980ms;
+}
+.paper .seed-1 {
+  --drift: 110%;
+}
+.paper .seed-2 {
+  --drift: -75%;
+}
+.paper .seed-3 {
+  --drift: 260%;
+}
+.paper .seed-4 {
+  --drift: -190%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .breeze .seed {
+    animation: scatter 3900ms var(--wait) cubic-bezier(0.24, 0.48, 0.48, 1) both;
+  }
+  .thought {
+    animation: enter 360ms ease-out;
+  }
+  .dandelion:hover img {
+    opacity: 1;
+  }
+}
+@keyframes scatter {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(12deg);
+  }
+  17% {
+    opacity: 0.94;
+  }
+  38% {
+    transform: translate(
+        calc(var(--drift) * 0.36 - 35%),
+        calc(var(--rise) * 0.48)
+      )
+      rotate(calc(var(--angle) - 22deg));
+  }
+  68% {
+    opacity: 0.78;
+    transform: translate(
+        calc(var(--drift) * 0.74 + 25%),
+        calc(var(--rise) * 0.73)
+      )
+      rotate(calc(var(--angle) + 19deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), var(--rise)) rotate(var(--angle));
+  }
+}
+@keyframes dissolve {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+#sobre {
+  padding-bottom: 0;
+}
+#palestras {
+  padding-top: clamp(72px, 7vw, 120px);
+}
+#longevidade img {
+  object-position: 50% 55%;
+}
+.copy details {
+  margin-top: auto;
+}
+.copy > p {
+  margin-bottom: 22px;
+}
+.copy .link {
+  margin-top: 0;
+}
+.voices figure {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 20px 6px 0;
+}
+.voices figure span {
+  font-size: 62px;
+  height: 38px;
+}
+.voices figcaption {
+  font-weight: 550;
+}
+.paper > img {
+  border: 1px solid #d6d2c5;
+}
+.excerpts {
+  display: grid;
+}
+.excerpts > div {
+  grid-area: 1 / 1;
+  animation: dissolve 180ms ease-out;
+}
+.excerpts > [aria-hidden="true"] {
+  visibility: hidden;
+  animation: none;
+}
+.frame .pending {
+  opacity: 0;
+  animation: none;
+}
+@media (min-width: 1900px) {
+  .swim {
+    width: min(1360px, 80vw);
+    justify-self: center;
+  }
+}
+@media (max-width: 760px) {
+  .portrait .dandelion {
+    left: -18%;
+  }
+  .dandelion .seed {
+    animation-duration: 3.1s;
+  }
+  .seed-3,
+  .seed-4 {
+    display: none;
+  }
+  .thought {
+    animation-duration: 240ms;
+  }
+  .frame {
+    aspect-ratio: 4/3;
+    border-radius: 24px 64px 24px 24px;
+  }
+  .frame img {
+    animation-duration: 180ms;
+  }
+  .paper {
+    width: min(84%, 360px);
+  }
+  .photo {
+    aspect-ratio: 1;
+  }
+  .voices figure {
+    padding-top: 16px;
+  }
+  #livro .actions {
+    gap: 12px 20px;
+  }
+  #livro .button {
+    flex-basis: 100%;
+  }
+  .excerpts > div {
+    animation-duration: 120ms;
+  }
+}
+@media (max-width: 400px) and (max-height: 640px) {
+  .intro {
+    padding-top: 10px;
+    gap: 12px;
+  }
+  .intro .portrait {
+    width: 116px;
+  }
+  .welcome {
+    display: flex;
+    flex-direction: column;
+  }
+  .welcome .actions {
+    margin-top: 16px;
+  }
+  .welcome .thought {
+    margin-top: 6px;
+  }
+  .lead {
+    display: contents;
+  }
+  .welcome .thought {
+    margin-bottom: 10px;
+  }
+  .lead-more {
+    order: 1;
+    margin-top: 14px;
+  }
+}
+
+.dandelion:disabled {
+  cursor: default;
+}
+.book-links {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+@media (max-width: 760px) {
+  #livro .actions:not(.book-links) {
+    justify-content: center;
+  }
+  .book-links {
+    justify-content: space-between;
+  }
+  .book-links .link {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  article:hover,
+  article:hover img,
+  .frame:hover img,
+  .link:hover svg,
+  .button:hover svg,
+  .button:hover,
+  .nav-cta:hover,
+  .controls button:hover {
+    transform: none;
+  }
+  .paper > img:first-child:hover {
+    transform: rotateY(13deg) rotateZ(-7deg);
   }
 }

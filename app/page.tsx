@@ -1,3 +1,4 @@
+import { Dandelion } from "@/components/dandelion";
 import Measurement from "@/components/measurement";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight, MessageCircle } from "lucide-react";
@@ -22,7 +23,7 @@ const talks = [
     interest: "longevidade",
     title: "A Ciência da Longevidade",
     image: "1",
-    alt: "Atividade em grupo em meio à natureza no Esphera",
+    alt: "Atividade em grupo no salão do Esphera",
     audience: "Para RH e equipes de qualidade de vida",
     text: "Como cuidar do sono, da alimentação e do movimento quando o trabalho ocupa boa parte do dia? Cada pessoa escolhe um hábito para rever e pensa em como encaixá-lo na rotina.",
     more: "Falamos sobre envelhecimento, metabolismo e recuperação. O grupo discute o que facilita ou dificulta manter uma escolha ao longo do tempo.",
@@ -132,9 +133,11 @@ export default function Home() {
               </h1>
               <p className="thought">Nossas escolhas ajudam a transformá-la.</p>
               <p className="lead">
-                Sou médico oncologista, pesquisador, escritor e palestrante.
-                Levo a ciência para o dia a dia de pessoas e equipes em
-                conversas sobre prevenção, longevidade e o futuro da saúde.
+                Sou médico oncologista, pesquisador, escritor e palestrante.{" "}
+                <span className="lead-more">
+                  Levo a ciência para o dia a dia de pessoas e equipes em
+                  conversas sobre prevenção, longevidade e o futuro da saúde.
+                </span>
               </p>
               <div className="actions">
                 <a className="button" href="#palestras">
@@ -148,46 +151,13 @@ export default function Home() {
             <div className="portrait">
               <Image
                 priority
+                fetchPriority="high"
                 fill
-                sizes="(max-width:760px) 76vw, 42vw"
+                sizes="(max-width:760px) 67vw, (max-width:1300px) 37vw, 510px"
                 src="/art/andre.webp"
                 alt="André Brunetto sorrindo, de camisa azul e jaleco branco"
               />
-              <Image
-                className="flower"
-                width={500}
-                height={680}
-                unoptimized
-                src="/art/flor.webp"
-                alt=""
-              />
-              {[0, 1, 2].map((n) => (
-                <svg
-                  key={n}
-                  className={"seed s" + n}
-                  aria-hidden="true"
-                  viewBox="0 0 50 60"
-                  fill="none"
-                  stroke="currentColor"
-                >
-                  <path d="M26 20Q25 43 15 51" />
-                  <ellipse
-                    cx="15"
-                    cy="51"
-                    rx="1.2"
-                    ry="5"
-                    transform="rotate(29 15 51)"
-                    fill="currentColor"
-                  />
-                  {Array.from({ length: 17 }, (_, j) => (
-                    <path
-                      key={j}
-                      transform={"rotate(" + (j - 8) * 10 + " 26 20)"}
-                      d="M26 20Q24 10 26 3"
-                    />
-                  ))}
-                </svg>
-              ))}
+              <Dandelion />
             </div>
           </div>
           <div className="container facts">
@@ -275,7 +245,7 @@ export default function Home() {
                     fill
                     src={"/art/" + t.image + ".webp"}
                     alt={t.alt}
-                    sizes="(max-width:760px) 90vw, 31vw"
+                    sizes="(max-width:760px) 88vw, (max-width:1400px) 28vw, 388px"
                   />
                 </div>
                 <div className="copy">
@@ -291,6 +261,7 @@ export default function Home() {
                   </details>
                   <a
                     className="link"
+                    aria-label={"Solicitar proposta para " + t.title}
                     data-interest={t.interest}
                     href="#contato"
                   >
@@ -354,7 +325,7 @@ export default function Home() {
             O olhar dos <em>pacientes</em>
           </h2>
           <p>
-            Depoimentos registrados na Doctoralia durante meus anos de prática
+            Relatos de consultas na Doctoralia durante meus anos de prática
             clínica.
           </p>
           <div className="three">
@@ -387,17 +358,11 @@ export default function Home() {
             <Image
               width={650}
               height={975}
-              sizes="(max-width:760px) 52vw, 305px"
+              sizes="(max-width:760px) 55vw, 305px"
               src="/art/rosto.webp"
               alt="Folha de rosto original de A Jornada em Busca da Cura"
             />
-            <Image
-              unoptimized
-              src="/art/flor.webp"
-              alt=""
-              width={500}
-              height={680}
-            />
+            <Dandelion />
           </div>
           <div className="reveal">
             <small>O livro · Buqui, 2025 · 142 páginas</small>
@@ -421,6 +386,12 @@ export default function Home() {
               >
                 Comprar na Amazon <ArrowUpRight size={18} />
               </a>
+              <a className="link" href="#trecho">
+                Ler um trecho <ArrowRight size={17} />
+              </a>
+            </div>
+            <Reading />
+            <div className="actions book-links">
               <a
                 className="link"
                 href="https://www.instagram.com/jornadaembuscadacura/"
@@ -433,7 +404,6 @@ export default function Home() {
                 Conheça a palestra <ArrowRight size={17} />
               </a>
             </div>
-            <Reading />
           </div>
         </section>
         <section id="valores">
@@ -449,10 +419,6 @@ export default function Home() {
               </p>
             </div>
             <div>
-              <p>
-                Para além da minha trajetória na medicina e na ciência, existem
-                escolhas pessoais que ajudam a definir quem sou.
-              </p>
               <p>
                 Ao lado da minha esposa, Roberta, escolhi viver no campo e criar
                 nossos três filhos em contato com a natureza. Valorizamos a

@@ -25,6 +25,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    url: getSiteUrl(),
     locale: "pt_BR",
     title: "André Brunetto — Ciência, Saúde e Desenvolvimento Humano",
     description:
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
     siteName: "André Brunetto",
     images: [
       {
-        url: "/art/andre.webp",
-        width: 1158,
-        height: 1600,
+        url: "/social.jpg",
+        width: 1200,
+        height: 630,
         alt: "Retrato de André Brunetto",
       },
     ],
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     title: "André Brunetto | Ciência, Saúde e Desenvolvimento Humano",
     description:
       "Palestras e experiências corporativas guiadas por ciência e visão humana.",
-    images: ["/art/andre.webp"],
+    images: ["/social.jpg"],
   },
   icons: { icon: "/favicon.svg" },
 };

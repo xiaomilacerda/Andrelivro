@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -19,6 +19,7 @@ const options = [
 type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactForm() {
+  const sending = useRef(false);
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -31,6 +32,7 @@ export default function ContactForm() {
     if (requested && options.some((option) => option.value === requested))
       setInterest(requested);
     function choose(event: MouseEvent) {
+      if (sending.current) return;
       const value =
         event.target instanceof Element
           ? event.target.closest<HTMLElement>("[data-interest]")?.dataset
@@ -49,6 +51,7 @@ export default function ContactForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending.current) return;
     if (step === 1) {
       setStep(2);
       requestAnimationFrame(() =>
@@ -56,6 +59,7 @@ export default function ContactForm() {
       );
       return;
     }
+    sending.current = true;
     setStatus("sending");
     setMessage("");
     const form = event.currentTarget;
@@ -77,13 +81,18 @@ export default function ContactForm() {
     payload.interest = interest;
     payload.consent = formData.get("consent") === "on";
 
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data: { message?: string } = await response.json();
+      const data: { message?: string } = await response
+        .json()
+        .catch(() => ({}));
       if (!response.ok)
         throw new Error(data.message || "Não foi possível enviar agora.");
       setStatus("sent");
@@ -98,10 +107,15 @@ export default function ContactForm() {
     } catch (error) {
       setStatus("error");
       setMessage(
-        error instanceof Error
-          ? error.message
-          : "Ocorreu um erro. Tente novamente.",
+        controller.signal.aborted
+          ? "O envio demorou mais que o previsto. Não conseguimos confirmar a entrega. Seus dados continuam aqui."
+          : error instanceof Error && !(error instanceof TypeError)
+            ? error.message
+            : "Ocorreu um erro. Tente novamente.",
       );
+    } finally {
+      sending.current = false;
+      window.clearTimeout(timer);
     }
   }
 
@@ -239,6 +253,7 @@ export default function ContactForm() {
             className="link"
             disabled={status === "sending"}
             onClick={() => {
+              setMessage("");
               setStep(1);
               requestAnimationFrame(() =>
                 document
