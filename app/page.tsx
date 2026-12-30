@@ -192,7 +192,7 @@ export default function Home() {
               alt="André Brunetto em preto e branco"
             />
           </div>
-          <div className="reveal">
+          <div>
             <small>Trajetória profissional e científica</small>
             <h2>
               Antes de explicar, <em>ouvir.</em>
@@ -280,13 +280,13 @@ export default function Home() {
               sizes="100vw"
               alt="Domos do Esphera Glamping entre as colinas de Gravataí ao entardecer"
             />
-            <p className="reveal">
+            <p>
               Às vezes, para pensar diferente, precisamos{" "}
               <em>sair do lugar de sempre.</em>
             </p>
           </div>
           <div className="container pair space">
-            <div className="reveal">
+            <div>
               <small>Gravataí, RS · Encontro presencial</small>
               <h2>
                 Imersão Corporativa <em>Esphera</em>
@@ -319,7 +319,7 @@ export default function Home() {
             <Gallery />
           </div>
         </section>
-        <section id="depoimentos" className="container voices reveal">
+        <section id="depoimentos" className="container voices">
           <small>Depoimentos e reconhecimento profissional</small>
           <h2>
             O olhar dos <em>pacientes</em>
@@ -364,7 +364,7 @@ export default function Home() {
             />
             <Dandelion />
           </div>
-          <div className="reveal">
+          <div>
             <small>O livro · Buqui, 2025 · 142 páginas</small>
             <h2>
               A Jornada em Busca <em>da Cura</em>

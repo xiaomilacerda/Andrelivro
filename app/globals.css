@@ -5,7 +5,7 @@
   --paper: #fbf9f3;
   --gold: #bf9455;
   --line: #22493829;
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --serif: var(--font-cormorant), Georgia, serif;
 }
 * {
   box-sizing: border-box;
@@ -18,7 +18,7 @@ body {
   margin: 0;
   background: var(--paper);
   font:
-    400 clamp(16px, 1.22vw, 18px)/1.66 "DM Sans Variable",
+    400 clamp(16px, 1.22vw, 18px)/1.66 var(--font-dm),
     Arial,
     sans-serif;
   color: var(--ink);
@@ -682,7 +682,10 @@ footer {
   }
 }
 @supports (animation-timeline: view()) {
-  .reveal {
+  .photo.reveal,
+  .paper.reveal,
+  .gallery .frame,
+  article.reveal .scene {
     animation: enter linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 18%;

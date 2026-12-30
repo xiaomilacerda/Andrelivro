@@ -1,9 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { getSiteUrl } from "@/lib/site";
-import "@fontsource-variable/dm-sans";
-import "@fontsource/cormorant-garamond/latin-500.css";
-import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const bodyFont = localFont({
+  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  variable: "--font-dm",
+});
+const displayFont = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2",
+      weight: "500",
+      style: "italic",
+    },
+  ],
+  adjustFontFallback: "Times New Roman",
+  variable: "--font-cormorant",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -60,7 +80,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
+    <html
+      lang="pt-BR"
+      className={bodyFont.variable + " " + displayFont.variable}
+    >
       <body>{children}</body>
     </html>
   );
