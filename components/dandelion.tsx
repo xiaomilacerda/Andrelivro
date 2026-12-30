@@ -167,3 +167,137 @@ export function Dandelion() {
     </button>
   );
 }
+
+// Posição inicial, tamanho, inclinação e recorte na imagem original.
+const drift = [
+  [0, 0.82, -22, 0],
+  [0.045, 0.61, -4, 3],
+  [0.155, 0.78, -38, 1],
+  [0.27, 0.98, -16, 0],
+  [0.32, 0.71, -33, 3],
+  [0.455, 0.75, 5, 0],
+  [0.52, 0.89, -12, 1],
+  [0.575, 0.61, -28, 0],
+  [0.61, 0.92, -18, 3],
+] as const;
+
+export function SeedBreeze() {
+  const band = useRef<HTMLDivElement>(null);
+  const id = useId().replace(/:/g, "");
+  useEffect(() => {
+    const node = band.current;
+    if (!node) return;
+    const layers = Array.from(node.querySelectorAll("svg"));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let visible = false;
+    function paint() {
+      frame = 0;
+      if (!node) return;
+      const { top, width, height } = node.getBoundingClientRect();
+      const progress = reduced.matches
+        ? 0.59
+        : Math.min(
+            1,
+            Math.max(
+              0,
+              (innerHeight - top + height) / (innerHeight + height * 1.5),
+            ),
+          );
+      const size = layers[0].clientWidth;
+      const margin =
+        node.previousElementSibling?.getBoundingClientRect().left ?? 0;
+      layers.forEach((layer, i) => {
+        const [start, scale, tilt] = drift[i];
+        const phase = i * 2.37 + progress * (7 + i * 0.4);
+        const lead = i === layers.length - 1 && margin > size * 1.5;
+        const t = lead
+          ? 0.76 + 0.24 * (1 - Math.pow(1 - progress, 2.5))
+          : start + progress * (0.36 + 0.018 * Math.sin(i));
+        const x = size / 2 + t * (width - size) + 6 * Math.sin(phase);
+        // A subida mais acentuada só acontece fora da coluna de texto.
+        const edge = Math.max(0, x - (width - margin + size / 2));
+        const lift = Math.min(1, edge / Math.max(1, margin - size));
+        const y =
+          height *
+            (0.68 -
+              0.36 * t +
+              0.16 * Math.sin(phase) +
+              0.064 * Math.cos(4 * i)) -
+          lift * lift * height * 1.45;
+        const rotation = tilt + 17 * Math.sin(phase * 0.81);
+        layer.style.transform =
+          "translate3d(" +
+          (x - size / 2) +
+          "px," +
+          (y - size / 2) +
+          "px,0) rotate(" +
+          rotation +
+          "deg) scale(" +
+          scale +
+          ")";
+        layer.style.opacity = String(0.36 + 0.55 * scale);
+      });
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    function scroll() {
+      if (visible && !reduced.matches) schedule();
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) schedule();
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(node);
+    window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("resize", schedule);
+    reduced.addEventListener("change", schedule);
+    paint();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", schedule);
+      reduced.removeEventListener("change", schedule);
+    };
+  }, []);
+  return (
+    <div className="seed-breeze" aria-hidden="true" ref={band}>
+      {drift.map(([, , , index], i) => {
+        const { path, x, y } = seeds[index];
+        const clip = id + "-loose-" + i;
+        return (
+          <svg
+            key={i}
+            viewBox={[x - 86, y - 68, 136, 136].join(" ")}
+            focusable="false"
+            style={{ left: 0, opacity: 0 }}
+          >
+            <defs>
+              <filter id={clip + "-ink"} x="0" y="0" width="100%" height="100%">
+                <feComponentTransfer>
+                  <feFuncA type="linear" slope="8" />
+                </feComponentTransfer>
+              </filter>
+              <clipPath id={clip}>
+                <path d={path} />
+              </clipPath>
+            </defs>
+            <g filter={"url(#" + clip + "-ink)"}>
+              <image
+                clipPath={"url(#" + clip + ")"}
+                href="/art/flor.webp"
+                width="500"
+                height="680"
+              />
+            </g>
+          </svg>
+        );
+      })}
+    </div>
+  );
+}

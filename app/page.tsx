@@ -1,4 +1,4 @@
-import { Dandelion } from "@/components/dandelion";
+import { Dandelion, SeedBreeze } from "@/components/dandelion";
 import Measurement from "@/components/measurement";
 import Image from "next/image";
 import { ArrowUpRight, ArrowRight, MessageCircle } from "lucide-react";
@@ -485,15 +485,9 @@ export default function Home() {
                 Mais do que transmitir esses princípios, procuro vivê-los e
                 compartilhá-los com meus filhos.
               </p>
-              <Image
-                src="/art/sementes.webp"
-                width={400}
-                height={214}
-                alt=""
-                unoptimized
-              />
             </div>
           </div>
+          <SeedBreeze />
         </section>
         <section id="contato" className="space">
           <div className="container pair">

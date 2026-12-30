@@ -950,10 +950,28 @@ footer {
 #valores em {
   color: inherit;
 }
-.values-end img {
-  width: 145px;
+#valores {
+  overflow: clip;
+}
+.values-layout {
+  padding-bottom: 0;
+}
+.values-end {
+  align-self: start;
+}
+.seed-breeze {
+  position: relative;
+  height: clamp(106px, 9vw, 158px);
+  pointer-events: none;
+  user-select: none;
+}
+.seed-breeze svg {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(52px, 4.8vw, 88px);
   height: auto;
-  margin: 12px 0 0 auto;
   filter: brightness(0) invert(1);
 }
 .values-intro p,
@@ -969,9 +987,11 @@ footer {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .values-end img {
-    width: 145px;
-    margin: 12px 0 -16px auto;
+  .seed-breeze {
+    height: 104px;
+  }
+  .seed-breeze svg:nth-child(even) {
+    display: none;
   }
 }
 
